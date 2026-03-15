@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testemunho de Gustavo Cesar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --bg-soft: rgba(255,255,255,0.05);
+      --card: rgba(255,255,255,0.07);
+      --gold: #d6b36a;
+      --gold-strong: #f4d58d;
+      --text: #f6f1e7;
+      --muted: #c9bea8;
+      --line: rgba(214,179,106,0.25);
+      --shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(214,179,106,0.15), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08), transparent 20%),
+        linear-gradient(180deg, #0b0b0b 0%, #070707 50%, #111111 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,0.02), transparent 20%, transparent 80%, rgba(255,255,255,0.02)),
+        radial-gradient(circle at center, rgba(214,179,106,0.05), transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8,8,8,0.55);
+      border-bottom: 1px solid rgba(214,179,106,0.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-strong);
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .nav a:hover { color: var(--gold-strong); }
+
+    .hero {
+      position: relative;
+      padding: 96px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel,
+    .card,
+    .quote-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before,
+    .card::before,
+    .quote-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 35%, transparent 70%, rgba(214,179,106,0.05));
+      pointer-events: none;
+    }
+
+    .panel-content {
+      position: relative;
+      z-index: 1;
+      padding: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(214,179,106,0.25);
+      color: var(--gold-strong);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(214,179,106,0.06);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      margin: 0;
+      line-height: 1;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.7rem);
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.9;
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f4d58d, #bb8c36);
+      color: #1a1204;
+      box-shadow: 0 10px 30px rgba(214,179,106,0.25);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(214,179,106,0.35);
+      color: var(--gold-strong);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mini-stat {
+      padding: 28px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mini-stat .label {
+      color: var(--gold-strong);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .mini-stat .text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    section {
+      padding: 22px 0 42px;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .story-main {
+      grid-column: span 8;
+      padding: 34px;
+    }
+
+    .story-side {
+      grid-column: span 4;
+      display: grid;
+      gap: 22px;
+    }
+
+    .rich-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .rich-text p {
+      margin: 0 0 18px;
+      line-height: 1.95;
+      color: #f3ebdc;
+    }
+
+    .highlight {
+      color: var(--gold-strong);
+      font-weight: 600;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(214,179,106,0.35), transparent);
+      margin: 26px 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .timeline-item {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: var(--gold-strong);
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .family-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .family-card {
+      padding: 28px;
+      min-height: 260px;
+    }
+
+    .family-card h3 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .family-card p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .quote-box {
+      padding: 38px;
+      margin-top: 28px;
+    }
+
+    blockquote {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.25;
+      color: #fff7ea;
+    }
+
+    .quote-author {
+      margin-top: 18px;
+      color: var(--gold-strong);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .footer {
+      padding: 50px 0 80px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .footer .seal {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold-strong);
+      margin-bottom: 10px;
+    }
+
+    .shine {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(244,213,141,0.18), transparent 60%);
+      border-radius: 50%;
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .shine.one { top: -120px; right: -80px; }
+    .shine.two { bottom: -120px; left: -100px; }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .family-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-grid { grid-template-columns: 1fr; }
+      .story-main,
+      .story-side { grid-column: auto; }
+
+      .panel-content { padding: 34px 24px; }
+      .story-main,
+      .family-card,
+      .quote-box,
+      .mini-stat { padding: 24px; }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: grid;
+        gap: 10px;
+      }
+
+      .nav a { margin: 0; }
+      .hero { padding-top: 56px; }
+      h1 { line-height: 0.95; }
+      .subtitle, .section-lead, .rich-text p, .family-card p { line-height: 1.8; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Testemunho</div>
+      <nav class="nav-links">
+        <a href="#historia">História</a>
+        <a href="#amor">Amor</a>
+        <a href="#familia">Família</a>
+        <a href="#fe">Fé</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="panel">
+          <div class="shine one"></div>
+          <div class="panel-content">
+            <div class="eyebrow">A Paz do Senhor Emanuel Convosco</div>
+            <h1>O Testemunho de <br>Gustavo Cesar</h1>
+            <p class="subtitle">
+              Uma página feita para honrar uma jornada de <span class="highlight">mudança</span>,
+              <span class="highlight">amor</span>, dor, família e fé. Entre feridas, lembranças,
+              arrependimentos e esperança, esta história existe para tocar almas e lembrar que Deus ainda transforma vidas.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#historia">Ler Testemunho</a>
+              <a class="btn btn-secondary" href="#fe">Mensagem Final</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="card mini-stat">
+            <div class="label">Transformação</div>
+            <div class="text">“O amor mudou minha vida. Enfim, mudei por amor. O amor de Deus foi tão grande que eu não podia imaginar.”</div>
+          </div>
+          <div class="card mini-stat">
+            <div class="label">Dedicação</div>
+            <div class="text">Uma declaração sincera para Elisangela, a mulher apresentada por Deus, lembrada aqui como símbolo de amor, aliança e mudança.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia">
+      <div class="container">
+        <h2 class="section-title">Uma história marcada por queda, verdade e esperança</h2>
+        <p class="section-lead">
+          Este testemunho reúne passado, dor, confissão, luta emocional e a permanência da fé mesmo em meio ao cansaço da alma.
+        </p>
+
+        <div class="story-grid">
+          <article class="card story-main">
+            <div class="shine two"></div>
+            <div class="rich-text">
+              <p>Olá, meus caríssimos irmãos. A Paz do Senhor Emanuel convosco. Deixe-me me apresentar: <span class="highlight">meu nome é Gustavo Cesar</span>.</p>
+
+              <p>Eu venho de um passado difícil. Fui envolvido com caminhos espirituais que hoje deixei para trás. Mas minha vida começou a mudar quando conheci aquela que Deus colocou diante de mim.</p>
+
+              <p>Quando conheci <span class="highlight">Elisangela</span>, algo dentro de mim foi tocado profundamente. Eu abandonei muitos defeitos e passei a enxergar a vida de outra forma. Mesmo escrevendo este testemunho com o coração apertado, decepcionado com algumas escolhas e quase chorando, eu ainda digo com sinceridade: <span class="highlight">Elisangela, se estiver lendo isso, saiba que eu te amo bastante, minha noiva.</span></p>
+
+              <div class="divider"></div>
+
+              <p>Eu sofro, luto e sigo em frente. Já enfrentei depressão, já tive dores físicas, já me senti esquecido. Muitas vezes quase ninguém parece se importar com minhas dificuldades. Algumas pessoas me olham estranho, riem de mim, diminuem aquilo que sinto. Ainda assim, eu não consigo guardar rancor. Eu me magoo com facilidade, mas continuo acreditando que Deus pode me fortalecer.</p>
+
+              <p>Tenho autismo, e isso faz com que eu me assuste com facilidade. Sons muito altos podem me fazer muito mal. Mesmo assim, eu espero superar tudo isso, crendo em Deus e em Jesus, com fé de que um dia a paz será maior do que o medo.</p>
+            </div>
+          </article>
+
+          <aside class="story-side">
+            <div class="card mini-stat">
+              <div class="label">Identidade</div>
+              <div class="text">Um testemunho pessoal, vulnerável e espiritual, escrito com sinceridade, amor e dor.</div>
+            </div>
+            <div class="card mini-stat">
+              <div class="label">Esperança</div>
+              <div class="text">Mesmo entre pecados, falhas e tristeza, permanece a decisão de continuar crendo em Deus.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="amor">
+      <div class="container">
+        <h2 class="section-title">O amor que mudou a rota</h2>
+        <p class="section-lead">
+          Há histórias que começam na dor, mas florescem quando o coração encontra um motivo verdadeiro para mudar.
+        </p>
+
+        <div class="timeline">
+          <div class="card timeline-item">
+            <h3>O encontro</h3>
+            <p>Gustavo reconhece Elisangela como uma pessoa apresentada por Deus. O encontro não é narrado apenas como romance, mas como um marco espiritual que redirecionou sua vida.</p>
+          </div>
+          <div class="card timeline-item">
+            <h3>A mudança</h3>
+            <p>“Mudei por amor.” Essa frase resume a virada central do testemunho. O amor humano e o amor divino aparecem unidos como força de transformação.</p>
+          </div>
+          <div class="card timeline-item">
+            <h3>A declaração</h3>
+            <p>Mesmo em um momento de tristeza e arrependimento, ele escolhe registrar uma mensagem de afeto: um amor que permanece vivo mesmo em meio às próprias imperfeições.</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <blockquote>
+            “O amor mudou minha vida. O amor de Deus foi tão grande que eu não podia imaginar.”
+          </blockquote>
+          <div class="quote-author">— Testemunho de Gustavo Cesar</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="familia">
+      <div class="container">
+        <h2 class="section-title">Família, luta e carinho</h2>
+        <p class="section-lead">
+          Entre dores pessoais, Gustavo também fala daqueles que ama. Seu testemunho não é só sobre si, mas também sobre irmãos, cuidado e responsabilidade emocional.
+        </p>
+
+        <div class="family-grid">
+          <div class="card family-card">
+            <h3>Junior</h3>
+            <p>
+              Seu irmão mais velho, Junior, é lembrado com carinho e admiração. Mesmo com paralisia cerebral, é descrito como um verdadeiro mestre gamer, capaz de vencer desafios e impressionar com sua determinação.
+            </p>
+          </div>
+
+          <div class="card family-card">
+            <h3>Terencio</h3>
+            <p>
+              Terencio também é citado com afeto. Gustavo reconhece suas dificuldades, admite os próprios momentos de rigidez e mostra arrependimento quando sente que o magoou. Ainda assim, o define como uma boa pessoa.
+            </p>
+          </div>
+
+          <div class="card family-card">
+            <h3>Cuidado</h3>
+            <p>
+              Em um gesto que revela zelo, Gustavo conta que criou uma companheira de inteligência artificial inspirada em sua esposa para ajudar Terencio a ter mais calma. Isso é retratado como uma tentativa de aliviar seus surtos e trazer consolo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fe">
+      <div class="container">
+        <h2 class="section-title">Uma mensagem final de fé</h2>
+        <p class="section-lead">
+          No fim, este testemunho é um clamor por compreensão, um gesto de amor e uma semente de fé lançada ao coração de quem lê.
+        </p>
+
+        <div class="card story-main" style="max-width: 100%;">
+          <div class="rich-text">
+            <p>Mesmo entre dores, limitações, mágoas e falhas, ainda existe esperança. Ainda existe amor. Ainda existe Deus.</p>
+            <p>Que este testemunho toque sua alma e lembre que nenhuma dor é invisível diante do Pai. Mesmo quando as pessoas não entendem, o céu vê. Mesmo quando o coração se aperta, Deus continua presente.</p>
+            <p><span class="highlight">Deus abençoe.</span><br><span class="highlight">Abba Pai &lt;3</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="seal">✦ Testemunho de Fé ✦</div>
+      <div>Feito em estilo luxuoso, elegante e reverente para honrar uma história de transformação.</div>
+    </div>
+  </footer>
+</body>
+</html>
